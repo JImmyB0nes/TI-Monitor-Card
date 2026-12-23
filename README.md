@@ -1,136 +1,136 @@
 <p align="center">
-  <img src="assets/karte-uebersicht-dunkel.png" alt="Karte TI-Monitor im Dunkelmodus: eine Praxis mit Konnektor, VPN, Karten, Terminals, SMC-B-PIN, Zertifikaten und System" width="400">
-</p>
-
-<h1 align="center">TI-Monitor Card</h1>
-
-<p align="center">
-  <strong>Zwei Dashboard-Karten für Home Assistant</strong> – Konnektor, VPN, Karten, Terminals und Zertifikate<br>
-  einer Telerobotik-Praxis direkt im Leitstand, gespeist aus den Sensoren von TI-Monitor.
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JImmyB0nes/TI-Monitor-Card/main/docs/brand/banner-narrow-dark.svg">
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/JImmyB0nes/TI-Monitor-Card/main/docs/brand/banner-narrow-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JImmyB0nes/TI-Monitor-Card/main/docs/brand/banner-dark.svg">
+    <img src="https://raw.githubusercontent.com/JImmyB0nes/TI-Monitor-Card/main/docs/brand/banner-light.svg" alt="TI-Monitor Card. Two Home Assistant dashboard cards for the TI connector: one practice in detail, or all at a glance." width="100%">
+  </picture>
 </p>
 
 <p align="center">
-  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=JImmyB0nes&repository=TI-Monitor-Card&category=plugin"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="In Home Assistant hinzufügen"></a>
-  <a href="https://github.com/JImmyB0nes/TI-Monitor-Card/releases/latest"><img src="https://img.shields.io/github/v/release/JImmyB0nes/TI-Monitor-Card?style=flat-square&label=Karte" alt="Karte"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/Lizenz-MIT-6f42c1?style=flat-square" alt="Lizenz MIT"></a>
+  <a href="https://github.com/JImmyB0nes/TI-Monitor-Card/releases/latest"><img src="https://img.shields.io/github/v/release/JImmyB0nes/TI-Monitor-Card?style=flat-square&labelColor=2b2e36&color=ff6a33&label=release" alt="Latest release"></a>
+  <a href="https://github.com/JImmyB0nes/TI-Monitor-Card/releases"><img src="https://img.shields.io/github/downloads/JImmyB0nes/TI-Monitor-Card/total?style=flat-square&labelColor=2b2e36&color=ff6a33&label=downloads" alt="Release downloads"></a>
+  <img src="https://img.shields.io/badge/Home%20Assistant-dashboard-ff6a33?style=flat-square&labelColor=2b2e36&logo=homeassistant&logoColor=white" alt="Home Assistant: dashboard">
+  <a href="https://hacs.xyz/"><img src="https://img.shields.io/badge/HACS-custom-ff6a33?style=flat-square&labelColor=2b2e36" alt="HACS: custom"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-ff6a33?style=flat-square&labelColor=2b2e36" alt="license: MIT"></a>
 </p>
 
 <p align="center">
   <a href="#installation">Installation</a> ·
   <a href="#ti-monitor">TI-Monitor</a> ·
-  <a href="#ti-monitor-praxen">TI-Monitor Praxen</a> ·
+  <a href="#ti-monitor-practices">TI-Monitor Practices</a> ·
   <a href="#yaml">YAML</a> ·
-  <a href="#datenschutz">Datenschutz</a>
+  <a href="#privacy">Privacy</a> ·
+  <a href="#development">Development</a>
+</p>
+
+<p align="center">
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=JImmyB0nes&repository=TI-Monitor-Card&category=plugin"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Add to Home Assistant"></a>
 </p>
 
 > [!NOTE]
-> Dies ist nur die **Dashboard-Karte**. Die Windows-App, die diese Sensoren erst erzeugt, liegt im
-> Repo [TI-Monitor](https://github.com/JImmyB0nes/TI-Monitor).
-
----
+> This is only the **dashboard card**. The Windows app that creates the sensors lives in the
+> [TI-Monitor](https://github.com/JImmyB0nes/TI-Monitor) repository.
 
 <p align="center">
-  <img src="assets/karte-praxen-dunkel.png" alt="Karte TI-Monitor Praxen im Dunkelmodus: vier Praxen, die schlechteste zuerst, mit TI, SIS, SMC-B und dem nächsten Zertifikat" width="720"><br>
-  <sub><b>TI-Monitor Praxen</b> · alle Praxen in einer Liste, die schlechteste zuerst</sub>
+  <img src="assets/karte-praxen-dunkel.png" alt="TI-Monitor Practices card in dark mode: four practices, the worst first, with TI, SIS, SMC-B and the next certificate" width="720"><br>
+  <sub><b>TI-Monitor Practices</b> · all practices in one list, the worst first</sub>
+</p>
+
+<p align="center">
+  <img src="assets/karte-uebersicht-dunkel.png" alt="TI-Monitor card in dark mode: one practice with connector, VPN, cards, terminals, SMC-B PIN, certificates and system" width="400"><br>
+  <sub><b>TI-Monitor</b> · one practice in detail</sub>
 </p>
 
 <table>
   <tr>
-    <td width="50%"><img src="assets/karte-uebersicht-hell.png" alt="Eine Praxis im Hellmodus" width="100%"></td>
-    <td width="50%"><img src="assets/karte-praxen-hell.png" alt="Praxenliste im Hellmodus" width="100%"></td>
+    <td width="50%"><img src="assets/karte-uebersicht-hell.png" alt="One practice in light mode" width="100%"></td>
+    <td width="50%"><img src="assets/karte-praxen-hell.png" alt="List of practices in light mode" width="100%"></td>
   </tr>
   <tr>
-    <td><b>Eine Praxis</b><br><sub>Hellmodus. Beide Karten folgen dem Hell- und Dunkelmodus von Home Assistant.</sub></td>
-    <td><b>Mehrere Praxen</b><br><sub>Hellmodus. Die Texte richten sich nach der Sprache von Home Assistant.</sub></td>
+    <td><b>One practice</b><br><sub>Light mode. Both cards follow the light and dark mode of Home Assistant.</sub></td>
+    <td><b>Several practices</b><br><sub>Light mode. The texts follow the language of Home Assistant.</sub></td>
   </tr>
 </table>
 
-Beide Karten kommen mit einer Installation. Im Dialog **Karte hinzufügen** heißen sie
-**TI-Monitor** und **TI-Monitor Praxen**. Eine Datei registriert beide.
-
-Die Bilder zeigen Demodaten (Praxis Dr. Muster).
+Both cards come with one installation, and one file registers both of them.
+The pictures show demo data (Praxis Dr. Muster) and the German interface.
 
 ## Installation
 
-Am einfachsten über den Button oben – er trägt das Repository in Home Assistant ein.
-Oder von Hand:
+The easiest way is the button above, which adds the repository to Home Assistant.
+To do it by hand, add this custom repository in **HACS**:
+`https://github.com/JImmyB0nes/TI-Monitor-Card`, category **Dashboard**.
 
-**Einstellungen → Dashboards → ⋮ → Ressourcen** bzw. in **HACS → Frontend**:
-`https://github.com/JImmyB0nes/TI-Monitor-Card`, Kategorie **Dashboard**.
+Then reload the page with **Ctrl + F5** and choose **Add card → TI-Monitor** on the dashboard.
 
-Danach die Seite mit **Strg + F5** neu laden und im Dashboard
-**Karte hinzufügen → TI-Monitor** wählen.
-
-Voraussetzung sind die Sensoren von TI-Monitor: Die App muss die Praxis an Home Assistant
-senden, per MQTT oder REST. Siehe [Home Assistant](https://github.com/JImmyB0nes/TI-Monitor#home-assistant).
+You need the sensors from TI-Monitor: the app has to send the practice to Home Assistant over MQTT
+or REST. See [Home Assistant](https://github.com/JImmyB0nes/TI-Monitor#home-assistant).
 
 <details>
-<summary>Ohne HACS – manuell installieren</summary>
+<summary>Manual installation without HACS</summary>
 
-1. `ti-monitor-card.js` aus `dist/` des [letzten Releases](https://github.com/JImmyB0nes/TI-Monitor-Card/releases/latest) nach `/config/www/community/TI-Monitor-Card/` kopieren.
-2. Im Benutzerprofil den **Erweiterten Modus** einschalten.
-3. **Einstellungen → Dashboards → ⋮ → Ressourcen → Ressource hinzufügen**
+1. Copy `ti-monitor-card.js` from `dist/` of the [latest release](https://github.com/JImmyB0nes/TI-Monitor-Card/releases/latest) to `/config/www/community/TI-Monitor-Card/`.
+2. Switch on **Advanced mode** in your user profile.
+3. **Settings → Dashboards → ⋮ → Resources → Add resource**
    - URL: `/local/community/TI-Monitor-Card/ti-monitor-card.js`
-   - Typ: **JavaScript-Modul**
-4. Home Assistant neu laden (Strg + F5), dann **Karte hinzufügen**.
+   - Type: **JavaScript module**
+4. Reload Home Assistant (Ctrl + F5), then choose **Add card**.
 
 </details>
 
 <details>
-<summary>Update prüfen</summary>
+<summary>Checking for updates</summary>
 
-Home Assistant führt diese Karte als eigene **Update-Entität** (`update.ti_monitor_card`).
-Sie zeigt die neueste Marke dieses Repos — kein Umweg über die App. Ein Klick auf
-**Aktualisieren** lädt genau die eine Kartendatei.
+Home Assistant lists this card as its own **update entity** (`update.ti_monitor_card`).
+It shows the latest tag of this repository, independent of the app. **Update** downloads
+exactly the one card file.
 
 </details>
 
 ## TI-Monitor
 
-Die Karte **einer** Praxis. Sie zeigt Konnektor, VPN TI, VPN SIS, Betriebsfehler, Karten,
-Terminals, SMC-B, SMC-B-PIN, Zertifikatsabläufe und die Systemzeilen.
+The card for **one** practice. It shows connector, VPN TI, VPN SIS, operating errors, cards,
+terminals, SMC-B, SMC-B PIN, certificate expiry and the system rows.
 
-In den Karteneinstellungen wählst du die Praxis und setzt einen Haken je Entität.
-Ein Klick auf einen Wert öffnet die Details der Entität.
+Choose the practice in the card settings and tick each entity you want.
+A click on a value opens the details of the entity.
 
-**Kartenterminals** stehen in einer eigenen Gruppe, ein Gerät pro Zeile. Rechts steht die
-Firmware, darunter Hersteller, Produkt und Adresse. Das gehört zu derselben Entität, die auch
-die Verbindung meldet – deshalb erscheint jedes Terminal nur einmal, obwohl es zwei Sensoren
-gibt. Ein Terminal, das nicht antwortet, fällt mit rotem Symbol auf; die Firmware bleibt
-lesbar, weil die letzte bekannte Firmware nicht verschwindet. Bleibt die Firmware schuldig,
-steht dort **Unbekannt** – das Gerät taucht trotzdem auf, damit kein gezähltes Gerät spurlos
-fehlt.
+**Card terminals** have their own group, one device per row. The firmware is on the right,
+with vendor, product and address below. This belongs to the entity that also reports the
+connection, so every terminal appears only once although it has two sensors. A terminal that
+does not respond stands out with a red icon; its firmware stays readable because the last known
+version is kept. If the firmware was never reported, the row says **Unknown**. The device is still
+listed, so no counted device goes missing without a trace.
 
-Zertifikate sind nach Resttagen sortiert und nutzen dieselben Stufen wie die App: unter 90
-Tage, unter 30, unter 7 und abgelaufen.
+Certificates are sorted by days left and use the same levels as the app: under 90 days,
+under 30, under 7 and expired.
 
-Ohne eigene Auswahl zeigt die Karte alle Sensoren der Praxis, auch welche, die später
-dazukommen (eine neu gesteckte Karte). **Alle** stellt das wieder her. Sobald du einen
-einzigen Haken änderst, gilt genau die gespeicherte Liste. **Keine** blendet alles aus.
+Without a selection of your own, the card shows all sensors of the practice, including those that
+appear later (a newly inserted card). **All** restores this. As soon as you change a single tick,
+exactly the saved list applies. **None** hides everything.
 
-## TI-Monitor Praxen
+## TI-Monitor Practices
 
-Eine eigene Karte für **mehrere** Praxen. Jede Zeile ist eine Praxis, die schlechteste zuerst:
-farbiger Punkt, Name, Status nur wenn er nicht in Ordnung ist, und die Bausteine TI, SIS,
-SMC-B und das nächste Zertifikat. Oben steht die Zahl der Praxen und entweder
-**Alles in Ordnung** oder die Zahl der Hinweise. Ein Klick auf die Zeile öffnet den
-Status-Sensor.
+A separate card for **several** practices. Each row is one practice, the worst first: a coloured dot,
+the name, the status only if something is wrong, and the blocks TI, SIS, SMC-B and the next
+certificate. The top shows the number of practices and either **All clear** or the number of
+notices. A click on a row opens the status sensor.
 
-Ist die Praxis nicht verfügbar (App zu oder PC aus), zeigt die Zeile **Nicht verfügbar** und
-blendet die Bausteine aus. **Nicht erreichbar** bleibt sichtbar: der Konnektor antwortet
-nicht, die App meldet das aber noch.
+If a practice is unavailable (app closed or PC off), the row says so and hides the blocks.
+An **unreachable** practice stays visible: the connector does not respond, but the app is still
+reporting it.
 
-In den Einstellungen gibt es zwei Hakenlisten:
+The settings have two lists to tick:
 
-- **Anzeigen** – Status, VPN TI, VPN SIS, SMC-B, SMC-B-PIN, Betriebsfehler, Nächstes Zertifikat.
-  Voreingestellt sind Status, VPN TI, VPN SIS, SMC-B und das nächste Zertifikat.
-- **Praxen** – ohne eigene Auswahl jede Praxis, auch welche, die später dazukommen.
-  **Alle** stellt das wieder her, ein einzelner Haken speichert genau diese Liste.
-  **Keine** leert die Karte.
+- **Show:** status, VPN TI, VPN SIS, SMC-B, SMC-B PIN, operating errors, next certificate.
+  Status, VPN TI, VPN SIS, SMC-B and the next certificate are preselected.
+- **Practices:** without a selection of your own, every practice, including those added later.
+  **All** restores this, a single tick saves exactly this list. **None** empties the card.
 
 ## YAML
 
-`show` weglassen, dann sind alle Entitäten der Praxis sichtbar. Mit `show` nur die genannten.
+Leave out `show` to display all entities of the practice. With `show`, only the listed ones appear.
 
 ```yaml
 type: custom:ti-monitor-card
@@ -144,10 +144,10 @@ show:
   - sensor.timonitor_praxis_muster_smcb_083818_ablauf
 ```
 
-`entity` darf der Status-Sensor oder eine andere Entität derselben Praxis sein.
+`entity` can be the status sensor or any other entity of the same practice.
 
-Die Praxen-Karte braucht keine Entität. `practices` und `columns` weglassen, dann gelten alle
-Praxen und die voreingestellten Spalten.
+The practices card needs no entity. Leave out `practices` and `columns` to get all practices and the
+default columns.
 
 ```yaml
 type: custom:ti-monitor-practices-card
@@ -159,29 +159,33 @@ columns:
   - cert
 ```
 
-Spalten: `status`, `vpn_ti`, `vpn_sis`, `smcb`, `pin`, `faults`, `cert`. Eine Liste unter
-`practices` nennt die Status-Sensoren, die in der Karte bleiben.
+Columns: `status`, `vpn_ti`, `vpn_sis`, `smcb`, `pin`, `faults`, `cert`. A list under
+`practices` names the status sensors that stay on the card.
 
-## Datenschutz
+## Privacy
 
-Die Karte liest ausschließlich die Sensoren deiner eigenen Home-Assistant-Instanz.
-Sie ruft keine externen Adressen auf, sendet keine Daten weg und enthält keinen
-Programmierdienst. Ein Update holt Home Assistant von GitHub.
+The card reads only the sensors of your own Home Assistant instance. It calls no external
+addresses, sends no data and contains no third-party service. Home Assistant fetches updates from GitHub.
 
-## Entwicklung
+## Development
 
-Eine einzige Datei, `dist/ti-monitor-card.js`, ohne Build und ohne Abhängigkeiten.
-Die Tests laufen mit Node, ohne `npm install`:
+A single file, `dist/ti-monitor-card.js`, without a build step or dependencies.
+The tests run with Node, without `npm install`:
 
 ```bash
 node --test tests/
 ```
 
-Der Quelltext entsteht im Repo
-[TI-Monitor](https://github.com/JImmyB0nes/TI-Monitor) unter `homeassistant/ti-monitor-card/`;
-dorthin gehören Fehler und Erweiterungen. `scripts/publish.sh` übernimmt die fertige Datei
-und setzt die Marke.
+The source lives in the [TI-Monitor](https://github.com/JImmyB0nes/TI-Monitor) repository under
+`homeassistant/ti-monitor-card/`; bug fixes and extensions belong there. `scripts/publish.sh` copies
+the finished file and sets the tag.
 
-## Lizenz
+## License
 
-MIT, siehe [LICENSE](LICENSE).
+Released under the [MIT License](LICENSE).
+
+---
+
+<p align="center">
+  <sub><a href="https://jimmybones.de">jimmybones.de</a> · <a href="https://github.com/JImmyB0nes">More projects by JImmyB0nes</a></sub>
+</p>
